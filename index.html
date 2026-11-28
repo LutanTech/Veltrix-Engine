@@ -1,141 +1,182 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Veltrix Box Model Test</title>
+    <meta charset="UTF-8">
+    <title>Veltrix Engine Test Suite</title>
     <style>
         body {
-            font-family: Arial;
-            margin: 20px;
-            background-color: #f1f1f1;
-            color: #222;
+            font-family: Roboto;
+            font-size: 16px;
+            color: #202124;
+            background-color: #f3f4f6;
+            margin: 24px;
         }
-
         h1 {
-            color: #6c2bd9;
-            border-bottom: 3px solid #6c2bd9;
-            padding-bottom: 10px;
+            color: #6d28d9;
+            font-size: 32px;
+            font-weight: 700;
+            border-bottom: 3px solid #6d28d9;
+            padding-bottom: 12px;
         }
-
         h2 {
-            margin-top: 25px;
-            margin-bottom: 10px;
+            color: #4c1d95;
+            font-size: 22px;
+            margin-top: 30px;
+            margin-bottom: 12px;
         }
-
-        .box {
-            background-color: white;
-            border: 1px solid #333;
-            padding: 12px;
-            margin-bottom: 15px;
+        h3 {
+            color: #1d4ed8;
+            font-size: 18px;
         }
-
-        .first {
-            height: 35px;
-            background-color: #dbeafe;
-            margin-bottom: 30px;
+        p {
+            line-height: 1.5;
+            margin-top: 8px;
+            margin-bottom: 12px;
         }
-
-        .second {
-            height: 35px;
-            background-color: #dcfce7;
-            margin-top: 20px;
+        .panel {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 16px;
+            margin-bottom: 16px;
         }
-
-        .negative-first {
-            height: 35px;
-            background-color: #fef3c7;
-            margin-bottom: 20px;
-        }
-
-        .negative-second {
-            height: 35px;
-            background-color: #fee2e2;
-            margin-top: -5px;
-        }
-
-        .padding-test {
-            background-color: #e0e7ff;
-            padding-top: 30px;
-            padding-right: 50px;
-            padding-bottom: 15px;
-            padding-left: 10px;
-            border: 2px solid blue;
-        }
-
-        .border-test {
-            background-color: #fce7f3;
-            border-top: 8px solid red;
-            border-right: 5px solid blue;
-            border-bottom: 3px solid green;
-            border-left: 12px solid purple;
-            padding: 15px;
-        }
-
-        .nested {
-            background-color: #ddd6fe;
-            padding: 20px;
-            border: 3px solid purple;
-        }
-
-        .nested-child {
-            background-color: #fef9c3;
-            padding: 10px;
-            margin-top: 20px;
-            border: 2px solid orange;
-        }
-
-        .inline-test {
-            background-color: #cffafe;
-            padding: 15px 30px 10px 20px;
-            border: 3px solid teal;
-        }
-
-        .inline-test span {
-            background-color: yellow;
-        }
+        .muted { color: #64748b; }
+        .accent { color: #7c3aed; font-weight: 700; }
+        #selector-test { background-color: #ede9fe; border-left: 6px solid #7c3aed; padding: 12px; }
+        .parent > .child { background-color: #dcfce7; padding: 10px; }
+        .parent .descendant { color: #166534; font-weight: 700; }
+        [data-test="attribute"] { border: 2px solid #0d9488; padding: 8px; }
+        a { color: #2563eb; text-decoration: underline; }
+        .inline { background-color: #fef3c7; border: 2px solid #d97706; padding: 6px; }
+        .block { display: block; background-color: #dbeafe; padding: 8px; margin-top: 6px; }
+        .sized { width: 240px; height: 48px; background-color: #fce7f3; border: 2px solid #db2777; padding: 8px; }
+        .margin-one { height: 28px; background-color: #bfdbfe; margin-bottom: 28px; }
+        .margin-two { height: 28px; background-color: #bbf7d0; margin-top: 16px; }
+        .padding-test { background-color: #e0e7ff; padding-top: 24px; padding-right: 40px; padding-bottom: 12px; padding-left: 8px; border: 2px solid #4338ca; }
+        .border-test { background-color: #fce7f3; border-top: 8px solid red; border-right: 5px solid blue; border-bottom: 3px solid green; border-left: 12px solid purple; padding: 12px; }
+        .small { font-size: 12px; }
+        .large { font-size: 26px; }
+        .bold { font-weight: 700; }
+        .underlined { text-decoration: underline; }
+        button, input, textarea, select { font-family: Roboto; font-size: 15px; }
+        button { padding: 8px; margin: 4px; background-color: #ddd6fe; border: 1px solid #7c3aed; }
+        input, textarea, select { padding: 7px; margin: 4px; border: 1px solid #94a3b8; }
+        .image { width: 180px; height: 110px; border: 2px solid #475569; margin: 8px; }
+        .data-image { width: 90px; height: 90px; border: 2px solid #16a34a; margin: 8px; }
+        hr { border: 1px solid #94a3b8; }
     </style>
 </head>
 <body>
+    <h1>Veltrix Engine Test Suite</h1>
+    <p class="muted">HTML parsing, CSS styling, layout, text rendering, controls, scrolling and image decoding.</p>
 
-    <h1>Veltrix Box Model Test</h1>
-
-    <h2>1. Positive Margin Collapsing</h2>
-    <div class="first">Margin bottom: 30px</div>
-    <div class="second">Margin top: 20px</div>
-
-    <h2>2. Negative Margin Collapsing</h2>
-    <div class="negative-first">Margin bottom: 20px</div>
-    <div class="negative-second">Margin top: -5px</div>
-
-    <h2>3. Four Sided Padding</h2>
-    <div class="padding-test">
-        Top: 30px<br>
-        Right: 50px<br>
-        Bottom: 15px<br>
-        Left: 10px
+    <h2>1. HTML Elements and Text</h2>
+    <div class="panel">
+        <h1>Heading One</h1>
+        <h2>Heading Two</h2>
+        <h3>Heading Three</h3>
+        <h4>Heading Four</h4>
+        <h5>Heading Five</h5>
+        <h6>Heading Six</h6>
+        <p>Normal paragraph with <strong>strong text</strong>, <b>bold text</b>, <em>emphasized text</em> and <i>italic text</i>.</p>
+        <p>Text wrapping test: Veltrix should wrap this long sentence naturally when it reaches the available width of the window. Resize the window to check that the line layout is recalculated.</p>
+        <p>Unicode test: café, naïve, Ελληνικά, Привет, مرحباً, こんにちは, ગુજરાતી and 😀.</p>
+        <p>Line break test<br>Second line after a break.</p>
+        <hr>
+        <p class="small">Small text at 12px.</p>
+        <p class="large">Large text at 26px.</p>
+        <p class="bold">Bold text at weight 700.</p>
+        <p class="underlined">Underlined text.</p>
     </div>
 
-    <h2>4. Individual Border Widths</h2>
-    <div class="border-test">
-        Top: 8px red<br>
-        Right: 5px blue<br>
-        Bottom: 3px green<br>
-        Left: 12px purple
+    <h2>2. CSS Selectors</h2>
+    <div class="panel">
+        <p id="selector-test">ID selector test.</p>
+        <div class="parent">
+            <div class="child">Child selector test.
+                <p class="descendant">Descendant selector test.</p>
+            </div>
+        </div>
+        <p data-test="attribute">Attribute selector test.</p>
+        <p class="accent">Class selector test.</p>
     </div>
 
-    <h2>5. Nested Box Model</h2>
-    <div class="nested">
-        Parent container
-        <div class="nested-child">
-            Child with 20px top margin and 10px padding
+    <h2>3. Box Model and Sizing</h2>
+    <div class="panel">
+        <div class="margin-one">Margin bottom: 28px</div>
+        <div class="margin-two">Margin top: 16px</div>
+        <p>Four sided padding:</p>
+        <div class="padding-test">Top 24px, right 40px, bottom 12px, left 8px.</div>
+        <p>Individual borders:</p>
+        <div class="border-test">Top red, right blue, bottom green, left purple.</div>
+        <p>Fixed width and height:</p>
+        <div class="sized">240px wide and 48px high.</div>
+        <p>Nested containers:</p>
+        <div class="panel">
+            Outer container
+            <div class="panel">Inner container</div>
         </div>
     </div>
 
-    <h2>6. Inline Padding and Borders</h2>
-    <p>
-        Before the inline element
-        <span class="inline-test">Inline padded content</span>
-        after the inline element.
-    </p>
+    <h2>4. Inline and Block Layout</h2>
+    <div class="panel">
+        <p>Inline content <span class="inline">inline span</span> continues on the same text flow.</p>
+        <span class="block">This span is styled as a block.</span>
+        <p>Following paragraph after the block element.</p>
+    </div>
 
+    <h2>5. Lists</h2>
+    <div class="panel">
+        <ul>
+            <li>Unordered list item one</li>
+            <li>Unordered list item two</li>
+            <li>Unordered list item three</li>
+        </ul>
+        <ol>
+            <li>Ordered list item one</li>
+            <li>Ordered list item two</li>
+            <li>Ordered list item three</li>
+        </ol>
+    </div>
+
+    <h2>6. Links and Form Controls</h2>
+    <div class="panel">
+        <p><a href="https://example.com">Link styling and pointer cursor test</a></p>
+        <p>Text input:</p>
+        <input type="text" value="Edit this text">
+        <p>Button:</p>
+        <button type="button">Test Button</button>
+        <p>Textarea:</p>
+        <textarea rows="3">Editable multiline text.</textarea>
+        <p>Select:</p>
+        <select>
+            <option>First option</option>
+            <option>Second option</option>
+            <option>Third option</option>
+        </select>
+    </div>
+
+    <h2>7. Image Loading</h2>
+    <div class="panel">
+        <p>Local PNG file using a relative src:</p>
+        <img class="image" src="assets/images/splash.png" alt="Veltrix splash image">
+        <p>Embedded PNG using a Base64 data URI:</p>
+        <img class="data-image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC" alt="Base64 PNG">
+        <p class="muted">The local image checks file path resolution. The embedded image checks Base64 data URI decoding.</p>
+    </div>
+
+    <h2>8. Long Page and Scrolling</h2>
+    <div class="panel">
+        <p>Scroll test section one.</p>
+        <p>Scroll test section two.</p>
+        <p>Scroll test section three.</p>
+        <p>Scroll test section four.</p>
+        <p>Scroll test section five.</p>
+        <p>Scroll test section six.</p>
+        <p>Scroll test section seven.</p>
+        <p>Scroll test section eight.</p>
+        <p>Scroll test section nine.</p>
+        <p>Scroll test section ten.</p>
+        <p>End of test page.</p>
+    </div>
 </body>
 </html>
